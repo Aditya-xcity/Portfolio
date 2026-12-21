@@ -1,0 +1,82 @@
+/* Flagship project cards. Uses the site's own tokens (--panel, --line, --radius-lg, --shadow ...) so light/dark just work.
+   Banner box is a fixed 16:9 at every breakpoint, so the image is never cropped by layout (only by the rounded corners). */
+
+.fp-grid {
+  --fp-gap: 20px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--fp-gap);
+  max-width: 1040px; margin: 0; padding: 0; list-style: none;
+}
+.fp-card {
+  display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+  border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--panel); box-shadow: var(--shadow);
+  transition: transform .25s var(--ease), border-color .2s, box-shadow .25s;
+}
+.fp-card:hover { transform: translateY(-3px); border-color: var(--line-2); box-shadow: var(--shadow-lg); }
+
+/* ---- banner ---- */
+.fp-banner { position: relative; aspect-ratio: var(--fp-ratio, 16 / 9); background: var(--panel-2); overflow: hidden; } /* no border: the image fills an exact 16:9 box, so cover never trims it */
+.fp-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s var(--ease); }
+.fp-banner[data-state="ready"] .fp-img { opacity: 1; }
+.fp-ph {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 4px; text-align: center;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--line) 55%, transparent) 14px 15px),
+    linear-gradient(135deg, var(--panel-2), color-mix(in srgb, var(--line) 45%, var(--panel-2)));
+  color: var(--muted); transition: opacity .35s var(--ease);
+}
+.fp-banner[data-state="ready"] .fp-ph { opacity: 0; }
+.fp-ph-size { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--sub); }
+.fp-ph-note { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+
+/* ---- body ---- */
+.fp-body { display: flex; flex-direction: column; gap: 12px; flex: 1; padding: 18px 20px 20px; border-top: 1px solid var(--line); }
+.fp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.fp-titles { min-width: 0; display: grid; gap: 2px; }
+.fp-num { margin: 0; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--muted); }
+.fp-title { margin: 0; font-size: 20px; letter-spacing: -.02em; line-height: 1.2; overflow-wrap: anywhere; }
+.fp-sub { margin: 0; font-size: 14px; font-weight: 500; color: var(--accent); }
+.fp-gh {
+  flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--sub); text-decoration: none;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.fp-gh:hover { color: var(--text); border-color: var(--line-2); background: var(--panel-2); }
+.fp-gh:focus-visible, .fp-attr-link:focus-visible, .fp-more-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fp-desc { margin: 0; color: var(--sub); font-size: 14.5px; line-height: 1.6; }
+.fp-attr { margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); font-size: 12.5px; line-height: 1.5; color: var(--sub); }
+.fp-attr-link { color: var(--accent); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.fp-attr-link:hover { text-decoration: underline; }
+.fp-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 0; padding: 4px 0 0; list-style: none; }
+.fp-tags li { padding: 4px 9px; border-radius: 8px; font-family: var(--mono); font-size: 12px; background: var(--panel-2); border: 1px solid var(--line); color: var(--text); }
+
+/* ---- closing button (once, after the seventh card) ---- */
+.fp-more { max-width: 1040px; display: flex; justify-content: center; margin-top: 28px; }
+.fp-more-btn { height: 48px; padding: 0 24px; gap: 10px; font-size: 15px; }
+.fp-more-btn svg { flex: none; }
+
+/* ---- earlier projects (the previous inspector, collapsed) ---- */
+.earlier { margin-top: 40px; max-width: 1040px; }
+.earlier > summary {
+  display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; padding: 14px 18px;
+  border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel); font-weight: 600; font-size: 14px;
+}
+.earlier > summary::-webkit-details-marker { display: none; }
+.earlier > summary::after { content: "+"; margin-left: auto; font-family: var(--mono); color: var(--muted); }
+.earlier[open] > summary::after { content: "–"; }
+.earlier > summary small { font-weight: 400; color: var(--sub); }
+.earlier > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.earlier-body { padding-top: 22px; }
+
+/* ---- responsive: single column below ~760px of grid width; banner box stays 16:9 ---- */
+@media (max-width: 1100px) {
+  .fp-grid { grid-template-columns: 1fr; max-width: 720px; }
+  .fp-more, .earlier { max-width: 720px; }
+}
+@media (max-width: 560px) {
+  .fp-body { padding: 16px; }
+  .fp-title { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fp-card, .fp-img, .fp-ph { transition: none; }
+  .fp-card:hover { transform: none; }
+}

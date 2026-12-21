@@ -1,0 +1,29 @@
+# --- Secrets: never commit ---
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+id_rsa*
+credentials*.json
+
+# --- Local tooling, test output, logs ---
+node_modules/
+test-artifacts/
+AI_LOG/
+.claude/
+*.log
+npm-debug.log*
+
+# --- Downloaded / reference material and local backups ---
+*.zip
+*_BACKUP_*/
+*.bak
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp

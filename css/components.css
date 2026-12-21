@@ -1,0 +1,61 @@
+/* Shared components on top of site.css: the data-driven project summary card, the 2-up "also" grid, and the Batman video button + dialog.
+   Used by both index.html and case.html. (Flagship cards live in flagship.css, home page only.) */
+
+/* ---------- project preview card (built from data, replaces the drawn mock UIs) ---------- */
+.pv-card { --hue: 220; padding: 0; overflow: hidden; gap: 0; }
+.pv-card-art {
+  display: grid; place-items: center; min-height: 150px;
+  background: linear-gradient(135deg, hsl(var(--hue) 70% 88%), hsl(calc(var(--hue) + 40) 65% 80%));
+}
+[data-theme="dark"] .pv-card-art { background: linear-gradient(135deg, hsl(var(--hue) 40% 24%), hsl(calc(var(--hue) + 40) 45% 18%)); }
+.pv-card-art span { font-size: 64px; font-weight: 700; letter-spacing: -.03em; color: hsl(var(--hue) 55% 32%); }
+[data-theme="dark"] .pv-card-art span { color: hsl(var(--hue) 80% 82%); }
+.pv-card-body { display: grid; gap: 8px; padding: 16px; }
+.pv-card-body h3 { margin: 0; font-size: 18px; }
+.pv-card-body p { margin: 0; color: var(--sub); line-height: 1.5; }
+.pv-card-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) !important; }
+.also-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 720px) { .also-grid-2 { grid-template-columns: 1fr; } }
+.proj-list { max-height: 560px; overflow: auto; }
+
+/* ---------- Batman button + video dialog ---------- */
+.bat-logo, .bat-vdlg { --bat: #f2c230; --bat-bg: #0c0d10; --bat-bg-2: #17191f; --bat-text: #f2f3f5; --bat-line: #2a2d35; }
+.bat-logo {
+  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 60;
+  width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border-radius: 999px;
+  border: 1px solid var(--bat-line); background: var(--bat-bg); color: var(--bat); cursor: pointer;
+  box-shadow: 0 2px 6px rgb(0 0 0 / .3), 0 14px 36px rgb(0 0 0 / .35); opacity: .85;
+  animation: bat-float 6s ease-in-out infinite; transition: opacity .14s, transform .14s;
+}
+.bat-logo:hover, .bat-logo:focus-visible { opacity: 1; animation-play-state: paused; }
+.bat-logo:active { transform: scale(.94); }
+.bat-logo:focus-visible, .bat-vdlg :focus-visible { outline: 2px solid var(--bat); outline-offset: 3px; }
+@keyframes bat-float { 50% { transform: translateY(-4px); } }
+@media (max-width: 720px) { .bat-logo { bottom: calc(170px + env(safe-area-inset-bottom)); } }
+
+.bat-vdlg { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 16px; border: 0; background: transparent; color: var(--bat-text); overflow: hidden; }
+.bat-vdlg[open] { display: grid; place-items: center; }
+.bat-vdlg::backdrop { background: rgb(4 5 7 / .88); }
+.bat-vdlg[open] .bat-stage { animation: bat-pop .42s cubic-bezier(.22, .8, .24, 1) both; }
+@keyframes bat-pop { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+.bat-stage { position: relative; width: min(100%, calc((100vh - 96px) * 16 / 9), 1280px); aspect-ratio: 16 / 9; background: #000; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 24px rgb(0 0 0 / .5), 0 40px 90px rgb(0 0 0 / .6); }
+.bat-stage:fullscreen { width: 100%; border-radius: 0; aspect-ratio: auto; }
+.bat-vid { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+.bat-vclose { position: absolute; top: 12px; right: 12px; z-index: 3; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--bat-line); background: rgb(12 13 16 / .85); color: var(--bat-text); cursor: pointer; }
+.bat-vclose:hover { background: var(--bat-bg-2); }
+.bat-vbig { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--bat); background: rgb(12 13 16 / .75); color: var(--bat); z-index: 2; cursor: pointer; }
+.bat-vmsg { position: absolute; inset: 0; display: grid; place-content: center; padding: 24px; text-align: center; background: var(--bat-bg); color: var(--bat-text); z-index: 1; }
+.bat-controls { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: linear-gradient(transparent, rgb(0 0 0 / .85)); }
+.bat-vbtn { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border: 0; border-radius: 999px; background: none; color: var(--bat-text); cursor: pointer; }
+.bat-vbtn:hover { background: rgb(255 255 255 / .14); }
+.bat-seekwrap { flex: 1; min-width: 0; display: flex; }
+.bat-time { font: 12px var(--mono); color: var(--bat-text); white-space: nowrap; }
+.bat-seek { width: 100%; height: 44px; margin: 0; background: none; -webkit-appearance: none; appearance: none; --p: 0%; }
+.bat-seek::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--bat) var(--p), rgb(255 255 255 / .3) var(--p)); }
+.bat-seek::-moz-range-track { height: 4px; border-radius: 2px; background: rgb(255 255 255 / .3); }
+.bat-seek::-moz-range-progress { height: 4px; background: var(--bat); }
+.bat-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: var(--bat); border: 0; }
+.bat-seek::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--bat); border: 0; }
+.bat-seek:disabled { opacity: .5; }
+@media (max-width: 520px) { .bat-time { display: none; } .bat-vdlg { padding: 8px; } }
+@media (prefers-reduced-motion: reduce) { .bat-logo { animation: none; } .bat-vdlg[open] .bat-stage { animation: none; } }

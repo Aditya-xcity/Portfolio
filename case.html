@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Case Study · Aditya Bhardwaj</title>
+  <meta name="description" content="Project case study by Aditya Bhardwaj.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%232f6df6'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/case.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script>
+    (function () {
+      var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body class="case-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app">
+    <header class="toolbar">
+      <a class="brand" href="index.html#projects">
+        <img src="assets/img/profile.jpg" alt="" width="34" height="34">
+        <span><strong>Aditya Bhardwaj</strong><small>CS Student &amp; iOS Development Trainee</small></span>
+      </a>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html#projects">Projects.xcodeproj</a><span aria-hidden="true">›</span><b id="crumb">Case study</b></nav>
+      <div class="toolbar-actions">
+        <div class="segmented segmented-sm" role="group" aria-label="Appearance">
+          <button type="button" data-theme-set="light" aria-label="Light theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6"/></svg><span class="hide-md">Light</span></button>
+          <button type="button" data-theme-set="dark" aria-label="Dark theme"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1Z"/></svg><span class="hide-md">Dark</span></button>
+        </div>
+        <a class="btn btn-primary" href="index.html#contact">Message Aditya</a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav class="navigator" aria-label="Case studies">
+        <a class="back-link" href="index.html#projects">← Back to portfolio</a>
+        <p class="nav-root"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4.5v8h13v-7H7.5l-1.5-1.5z"/></svg>Projects</p>
+        <ul class="files" id="caseNav"></ul>
+      </nav>
+
+      <main class="content case" id="main">
+        <header class="case-hero">
+          <p class="eyebrow" id="caseEyebrow"><i class="fi fi-proj"></i>Case study</p>
+          <h1 id="caseTitle">Loading…</h1>
+          <p class="lead" id="caseLead"></p>
+          <dl class="case-meta" id="caseMeta"></dl>
+          <div class="case-links" id="caseLinks"></div>
+        </header>
+
+        <div class="case-body">
+          <div id="caseSections"></div>
+          <aside class="case-side">
+            <div class="sim">
+              <div class="sim-bar"><span class="lights"><i></i><i></i><i></i></span><span id="caseSimTitle">Summary</span></div>
+              <div class="sim-screen" id="casePreview"></div>
+              <p class="sim-note">Summary card built from the project data. Not a screenshot.</p>
+            </div>
+          </aside>
+        </div>
+
+        <nav class="case-pager" id="casePager" aria-label="More case studies"></nav>
+
+        <footer class="footer">
+          <span>© <span id="year">2026</span> Aditya Bhardwaj</span>
+          <a href="index.html">adityaweb.xyz</a>
+        </footer>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="js/case.js"></script>
+  <script type="module" src="js/batman.js"></script>
+</body>
+</html>
